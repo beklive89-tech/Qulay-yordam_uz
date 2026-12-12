@@ -1,0 +1,1 @@
+# Qulay-yordam_uz
