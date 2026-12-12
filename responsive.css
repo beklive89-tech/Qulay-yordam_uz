@@ -1,0 +1,155 @@
+/* LARGE TABLETS & SMALL LAPTOPS */
+@media (max-width: 1140px) {
+  .popular-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .top-masters-grid,
+  .masters-grid,
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* TABLETS & MOBILE NAVIGATION */
+@media (max-width: 920px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 24px;
+    gap: 14px;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-130%);
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+  }
+
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-faq-grid,
+  .contact-wrapper,
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .carousel-wrapper {
+    height: 400px;
+  }
+
+  .carousel-slide {
+    padding: 36px 48px;
+  }
+
+  .slide-content h1 {
+    font-size: 2rem;
+  }
+}
+
+/* MOBILE PHONES */
+@media (max-width: 640px) {
+  .nav-container {
+    height: 68px;
+  }
+
+  .logo-text {
+    font-size: 1.1rem;
+  }
+
+  #authBtnText {
+    display: none;
+  }
+
+  .carousel-wrapper {
+    height: 360px;
+  }
+
+  .carousel-slide {
+    padding: 24px 22px;
+  }
+
+  .slide-content h1 {
+    font-size: 1.55rem;
+  }
+
+  .slide-content p {
+    font-size: 0.92rem;
+  }
+
+  .carousel-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .stats-bar,
+  .popular-grid,
+  .services-grid,
+  .top-masters-grid,
+  .masters-grid,
+  .filter-grid,
+  .form-row-2,
+  .order-details-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .section-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section-title h2,
+  .section-header-row h2 {
+    font-size: 1.55rem;
+  }
+
+  .service-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .service-actions .btn-cart-icon {
+    grid-column: span 2;
+  }
+
+  .contact-wrapper,
+  .about-card,
+  .faq-box {
+    padding: 22px;
+  }
+
+  .modal-drawer {
+    height: 100vh;
+    max-width: 100%;
+    border-radius: 0;
+  }
+}

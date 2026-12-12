@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qulay-yordam_uz — Professional Ustalar Xizmati Platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./responsive.css" />
+</head>
+<body>
+  <!-- LOADING SCREEN -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-box">
+      <div class="loader-spinner"></div>
+      <div class="loader-brand">Qulay-yordam<span>_uz</span></div>
+      <p>Malakali ustalar platformasi yuklanmoqda...</p>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+        <span class="logo-text">Qulay-yordam<span class="logo-accent">_uz</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Bosh sahifa</a>
+        <a href="#services" class="nav-link">Xizmatlar</a>
+        <a href="#masters" class="nav-link">Ustalar</a>
+        <a href="#about" class="nav-link">Biz haqimizda</a>
+        <a href="#contact" class="nav-link">Aloqa</a>
+        <a href="#orders" class="nav-link">Buyurtmalarim <span class="badge-pill" id="ordersBadge">0</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" title="Tun / Kun rejimi" aria-label="Rejimni almashtirish">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+
+        <button class="icon-btn cart-btn" id="openCartBtn" title="Savatcha" aria-label="Savatcha">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button class="btn btn-primary btn-sm" id="openAuthBtn">
+          <i class="fa-regular fa-user"></i>
+          <span id="authBtnText">Ro‘yxatdan o‘tish</span>
+        </button>
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menyu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO & CAROUSEL -->
+  <section id="home" class="hero-section">
+    <div class="container">
+      <div class="carousel-wrapper">
+        <div class="carousel-track" id="carouselTrack"></div>
+        <button class="carousel-arrow prev" id="carouselPrev" aria-label="Oldingi"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="carousel-arrow next" id="carouselNext" aria-label="Keyingi"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+
+      <!-- QUICK STATS -->
+      <div class="stats-bar">
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fa-solid fa-users-gear"></i></div>
+          <div>
+            <h3>65+</h3>
+            <p>Tasdiqlangan ustalar</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fa-solid fa-toolbox"></i></div>
+          <div>
+            <h3>30+</h3>
+            <p>Professional xizmat turlari</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <h3>100%</h3>
+            <p>Kafolatlangan sifat</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fa-solid fa-clock"></i></div>
+          <div>
+            <h3>24/7</h3>
+            <p>Tezkor chaqiruv xizmati</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOST ORDERED SERVICES -->
+  <section class="section popular-strip">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <span class="section-tag">Ommabop tanlov</span>
+          <h2>Eng ko‘p buyurtma qilingan xizmatlar</h2>
+        </div>
+        <a href="#services" class="btn btn-outline btn-sm">Barcha 30 ta xizmat <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="popular-grid" id="popularServicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES CATALOG (30 SERVICES) -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-title center">
+        <span class="section-tag">Xizmatlar katalogi</span>
+        <h2>Barcha Ta'mirlash va Maishiy Xizmatlar</h2>
+        <p>30 dan ortiq professional yo‘nalishlar bo‘yicha shaffof narxlar va tezkor buyurtma berish imkoniyati</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="serviceSearchInput" placeholder="Xizmat nomi bo‘yicha qidirish (masalan: santexnik, konditsioner)..." />
+        </div>
+        <select id="serviceSortSelect" class="form-select">
+          <option value="default">Saralash: Standart</option>
+          <option value="price-asc">Narx: Arzondan qimmatga</option>
+          <option value="price-desc">Narx: Qimmatdan arzonga</option>
+          <option value="popular">Eng ommabop</option>
+        </select>
+        <button class="btn btn-ghost" id="resetServiceFilter">Tozalash</button>
+      </div>
+
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- TOP MASTERS HIGHLIGHT -->
+  <section class="section alt-bg">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <span class="section-tag green">Top mutaxassislar</span>
+          <h2>Eng mashhur va yuqori reytingli ustalar</h2>
+        </div>
+        <a href="#masters" class="btn btn-outline btn-sm">Barcha ustalarni ko‘rish</a>
+      </div>
+      <div class="top-masters-grid" id="topMastersGrid"></div>
+    </div>
+  </section>
+
+  <!-- MASTERS DIRECTORY (65 MASTERS) -->
+  <section id="masters" class="section">
+    <div class="container">
+      <div class="section-title center">
+        <span class="section-tag">Ustalar bazasi</span>
+        <h2>Malakali Ustalar Katalogi (65+ Mutaxassis)</h2>
+        <p>Hududingiz, xizmat turi, narx, reyting va tajriba bo‘yicha o‘zingizga mos ustani tanlang</p>
+      </div>
+
+      <div class="masters-filter-panel">
+        <div class="filter-grid">
+          <div class="search-box">
+            <i class="fa-solid fa-user-magnifying-glass"></i>
+            <input type="text" id="masterNameSearch" placeholder="Usta ismi yoki familiyasi..." />
+          </div>
+
+          <select id="masterServiceFilter" class="form-select">
+            <option value="all">Barcha xizmat turlari</option>
+          </select>
+
+          <select id="masterRegionFilter" class="form-select">
+            <option value="all">Barcha viloyatlar</option>
+          </select>
+
+          <select id="masterPriceFilter" class="form-select">
+            <option value="all">Narx oralig‘i (barchasi)</option>
+            <option value="0-100000">100 000 so‘mgacha</option>
+            <option value="100000-200000">100 000 – 200 000 so‘m</option>
+            <option value="200000-500000">200 000 so‘mdan yuqori</option>
+          </select>
+
+          <select id="masterSortSelect" class="form-select">
+            <option value="rating">Reyting bo‘yicha (yuqori)</option>
+            <option value="experience">Eng tajribali ustalar</option>
+            <option value="price-asc">Narx (arzonidan)</option>
+            <option value="available">Faqat bo‘sh ustalar</option>
+          </select>
+        </div>
+        <div class="filter-meta">
+          <span id="mastersCountInfo">Jami 65 ta usta ko‘rsatilmoqda</span>
+          <button class="btn btn-ghost btn-sm" id="resetMasterFilters"><i class="fa-solid fa-rotate-left"></i> Filtrlarni tozalash</button>
+        </div>
+      </div>
+
+      <div class="masters-grid" id="mastersGrid"></div>
+      <div class="pagination-bar" id="mastersPagination"></div>
+    </div>
+  </section>
+
+  <!-- MY ORDERS SECTION -->
+  <section id="orders" class="section alt-bg">
+    <div class="container">
+      <div class="section-title center">
+        <span class="section-tag green">Shaxsiy kabinet</span>
+        <h2>Buyurtmalarim va Holat Kuzatuvi</h2>
+        <p>Barcha yuborilgan buyurtmalaringiz holatini real vaqt rejimida kuzatib boring</p>
+      </div>
+
+      <div class="order-tabs" id="orderTabs">
+        <button class="tab-btn active" data-status="all">Barchasi (<span id="count-all">0</span>)</button>
+        <button class="tab-btn" data-status="Yangi">Yangi (<span id="count-Yangi">0</span>)</button>
+        <button class="tab-btn" data-status="Kutilayotgan">Kutilayotgan (<span id="count-Kutilayotgan">0</span>)</button>
+        <button class="tab-btn" data-status="Qabul qilingan">Qabul qilingan (<span id="count-Qabul qilingan">0</span>)</button>
+        <button class="tab-btn" data-status="Bajarilgan">Bajarilgan (<span id="count-Bajarilgan">0</span>)</button>
+        <button class="tab-btn" data-status="Bekor qilingan">Bekor qilingan (<span id="count-Bekor qilingan">0</span>)</button>
+      </div>
+
+      <div class="orders-list" id="ordersList"></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title center">
+        <span class="section-tag">Mijozlar fikrlari</span>
+        <h2>Minglab mamnun mijozlar ishonchi</h2>
+      </div>
+      <div class="testimonials-grid" id="testimonialsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT US & FAQ -->
+  <section id="about" class="section alt-bg">
+    <div class="container about-faq-grid">
+      <div class="about-card">
+        <span class="section-tag">Biz haqimizda</span>
+        <h2>Nega aynan Qulay-yordam_uz?</h2>
+        <p><strong>Qulay-yordam_uz</strong> — O‘zbekiston bo‘ylab uy-joy, ofis va texnik ta'mirlash sohasidagi eng malakali ustalarni mijozlar bilan bog‘lovchi zamonaviy raqamli platforma.</p>
+        <ul class="feature-list">
+          <li><i class="fa-solid fa-circle-check"></i> Har bir usta hujjatlari va amaliy tajribasi tekshirilgan.</li>
+          <li><i class="fa-solid fa-circle-check"></i> Oldindan kelishilgan shaffof narxlar — yashirin to‘lovlarsiz.</li>
+          <li><i class="fa-solid fa-circle-check"></i> Bajarilgan ishlar uchun rasmiy kafolat va texnik nazorat.</li>
+          <li><i class="fa-solid fa-circle-check"></i> Toshkent shahri va barcha 12 viloyat hamda Qoraqalpog‘iston bo‘ylab xizmat.</li>
+        </ul>
+        <div class="about-cta">
+          <button class="btn btn-primary" onclick="openBookingModal()">Hoziroq usta chaqirish</button>
+          <a href="https://t.me/qulay_yordam_uz" target="_blank" class="btn btn-telegram">
+            <i class="fa-brands fa-telegram"></i> Telegram orqali bog‘lanish
+          </a>
+        </div>
+      </div>
+
+      <div class="faq-box">
+        <span class="section-tag green">FAQ</span>
+        <h2>Ko‘p beriladigan savollar</h2>
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item active">
+            <button class="accordion-header">Usta qancha vaqtda yetib keladi? <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="accordion-body">Favqulodda holatlarda usta buyurtma tasdiqlanganidan so‘ng 30–60 daqiqa ichida yetib boradi. Rejali buyurtmalar esa siz belgilagan sana va vaqtda bajariladi.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">Xizmat narxi qanday hisoblanadi? <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="accordion-body">Har bir xizmatning boshlang‘ich narxi katalogda ko‘rsatilgan. Murakkab ta'mirlash ishlarida usta joyida ko‘rikdan so‘ng aniq smetani taqdim etadi.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">Bajarilgan ishga kafolat beriladimi? <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="accordion-body">Ha, Qulay-yordam_uz orqali rasmiylashtirilgan barcha xizmatlarga 1 oydan 12 oygacha kafolat taqdim etiladi.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">Buyurtmani bekor qilish mumkinmi? <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="accordion-body">Ha, "Buyurtmalarim" bo‘limi orqali usta yo‘lga chiqmasidan oldin buyurtmani bir tugma bilan bekor qilishingiz mumkin.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <span class="section-tag">Aloqa</span>
+          <h2>Savollaringiz bormi? Biz bilan bog‘laning</h2>
+          <p>Operatorlarimiz 24/7 rejimida sizga mos mutaxassisni tanlashda yordam berishadi.</p>
+          <div class="contact-items">
+            <div class="c-item"><i class="fa-solid fa-phone-volume"></i><div><strong>Ishonch telefoni</strong><span>+998 (71) 200-88-99</span></div></div>
+            <div class="c-item"><i class="fa-solid fa-envelope"></i><div><strong>Elektron pochta</strong><span>info@qulay-yordam.uz</span></div></div>
+            <div class="c-item"><i class="fa-solid fa-location-dot"></i><div><strong>Bosh ofis</strong><span>Toshkent sh., Yunusobod tumani, Amir Temur shoh ko‘chasi 108</span></div></div>
+          </div>
+          <a href="https://t.me/qulay_yordam_uz" target="_blank" class="btn btn-telegram">
+            <i class="fa-brands fa-telegram"></i> Telegram bot / Operator
+          </a>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <h3>Xabar yuborish</h3>
+          <div class="form-group">
+            <label>Ismingiz</label>
+            <input type="text" required placeholder="Ismingizni kiriting" />
+          </div>
+          <div class="form-group">
+            <label>Telefon raqamingiz</label>
+            <input type="tel" required placeholder="+998 90 123 45 67" />
+          </div>
+          <div class="form-group">
+            <label>Xabar matni</label>
+            <textarea rows="4" required placeholder="Qanday yordam kerakligini yozing..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Xabarni yuborish <i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#home" class="logo footer-logo">
+          <span class="logo-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+          <span class="logo-text">Qulay-yordam<span class="logo-accent">_uz</span></span>
+        </a>
+        <p class="footer-desc">O‘zbekistondagi eng ishonchli va tezkor ustalar xizmati platformasi. Uyingiz va ofisingiz ta'miri uchun professional yechim.</p>
+      </div>
+      <div>
+        <h4>Tezkor havolalar</h4>
+        <ul>
+          <li><a href="#home">Bosh sahifa</a></li>
+          <li><a href="#services">Xizmatlar katalogi</a></li>
+          <li><a href="#masters">Ustalar ro‘yxati</a></li>
+          <li><a href="#orders">Buyurtmalarim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ommabop xizmatlar</h4>
+        <ul>
+          <li><a href="#services">Santexnik va Elektrik</a></li>
+          <li><a href="#services">Konditsioner o‘rnatish</a></li>
+          <li><a href="#services">Maishiy texnika ta'miri</a></li>
+          <li><a href="#services">Uy va ofis ta'mirlash</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ijtimoiy tarmoqlar</h4>
+        <div class="socials">
+          <a href="https://t.me/qulay_yordam_uz" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 Qulay-yordam_uz. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-calendar-check"></i> Usta xizmatiga buyurtma berish</h3>
+        <button class="close-modal" data-close="bookingModal">&times;</button>
+      </div>
+      <form id="bookingForm" class="modal-body">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Ism va familiya *</label>
+            <input type="text" id="bookFullName" required placeholder="Masalan: Sardor Karimov" />
+          </div>
+          <div class="form-group">
+            <label>Telefon raqami *</label>
+            <input type="tel" id="bookPhone" required placeholder="+998 90 123 45 67" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Xizmat turi *</label>
+            <select id="bookServiceSelect" required></select>
+          </div>
+          <div class="form-group">
+            <label>Usta tanlash *</label>
+            <select id="bookMasterSelect" required></select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Viloyat / Shahar *</label>
+            <select id="bookRegionSelect" required></select>
+          </div>
+          <div class="form-group">
+            <label>Tuman yoki shahar *</label>
+            <select id="bookDistrictSelect" required></select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>To‘liq manzil (ko‘cha, uy, xonadon) *</label>
+          <input type="text" id="bookAddress" required placeholder="Masalan: Chilonzor 9-kvartal, 14-uy, 28-xonadon" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Buyurtma sanasi *</label>
+            <input type="date" id="bookDate" required />
+          </div>
+          <div class="form-group">
+            <label>Buyurtma vaqti *</label>
+            <input type="time" id="bookTime" required value="10:00" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Muammo haqida batafsil ma'lumot *</label>
+          <textarea id="bookDescription" rows="3" required placeholder="Nosozlik yoki bajarilishi kerak bo‘lgan ishni tasvirlab bering..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Muammo rasmini yuklash (ixtiyoriy)</label>
+          <input type="file" id="bookPhoto" accept="image/*" class="file-input" />
+          <div id="photoPreview" class="photo-preview"></div>
+        </div>
+
+        <div class="booking-summary-box">
+          <span>Taxminiy xizmat narxi:</span>
+          <strong id="bookingEstimatedPrice">0 so‘m</strong>
+        </div>
+
+        <button type="submit" class="btn btn-success btn-block btn-lg">
+          <i class="fa-solid fa-check-circle"></i> Buyurtmani tasdiqlash
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SERVICE DETAILS MODAL -->
+  <div class="modal-backdrop" id="serviceDetailModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="detailServiceTitle">Xizmat tafsilotlari</h3>
+        <button class="close-modal" data-close="serviceDetailModal">&times;</button>
+      </div>
+      <div class="modal-body" id="serviceDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- MASTER REVIEWS MODAL -->
+  <div class="modal-backdrop" id="masterDetailModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="detailMasterTitle">Usta profili va fikrlar</h3>
+        <button class="close-modal" data-close="masterDetailModal">&times;</button>
+      </div>
+      <div class="modal-body" id="masterDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER MODAL -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal-card modal-drawer">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-cart-shopping"></i> Tanlangan xizmatlar savatchasi</h3>
+        <button class="close-modal" data-close="cartModal">&times;</button>
+      </div>
+      <div class="modal-body cart-body" id="cartItemsContainer"></div>
+      <div class="modal-footer cart-footer">
+        <div class="cart-total-row">
+          <span>Umumiy summa:</span>
+          <strong id="cartTotalPrice">0 so‘m</strong>
+        </div>
+        <button class="btn btn-success btn-block" id="checkoutCartBtn">
+          <i class="fa-solid fa-bolt"></i> Barchasiga buyurtma berish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL (REGISTER / LOGIN) -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Ro‘yxatdan o‘tish</h3>
+        <button class="close-modal" data-close="authModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="auth-switcher">
+          <button class="auth-tab active" data-auth="register">Ro‘yxatdan o‘tish</button>
+          <button class="auth-tab" data-auth="login">Tizimga kirish</button>
+        </div>
+
+        <!-- Register Form -->
+        <form id="registerForm">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Ism *</label>
+              <input type="text" id="regFirstName" required placeholder="Ismingiz" />
+            </div>
+            <div class="form-group">
+              <label>Familiya *</label>
+              <input type="text" id="regLastName" required placeholder="Familiyangiz" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Telefon raqami *</label>
+            <input type="tel" id="regPhone" required placeholder="+998 90 123 45 67" />
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" id="regEmail" required placeholder="example@mail.uz" />
+          </div>
+          <div class="form-group">
+            <label>Parol *</label>
+            <input type="password" id="regPassword" required minlength="6" placeholder="Kamida 6 ta belgi" />
+          </div>
+          <div class="form-group">
+            <label>Parolni tasdiqlash *</label>
+            <input type="password" id="regPasswordConfirm" required minlength="6" placeholder="Parolni qayta kiriting" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Ro‘yxatdan o‘tish</button>
+        </form>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="hidden">
+          <div class="form-group">
+            <label>Email yoki telefon raqam *</label>
+            <input type="text" id="loginIdentifier" required placeholder="example@mail.uz" />
+          </div>
+          <div class="form-group">
+            <label>Parol *</label>
+            <input type="password" id="loginPassword" required placeholder="Parolingiz" />
+          </div>
+          <button type="submit" class="btn btn-success btn-block">Tizimga kirish</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
